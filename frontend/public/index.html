@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMAO - Sistema de Gestión de Mantenimiento Asistido por Ordenador</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Remixicon / FontAwesome via CDN or SVG fallback icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-icon">⚙️</div>
+        <div class="brand-title">GMAO Pro</div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active" data-view="dashboard">
+          <span class="nav-icon"><i class="ri-dashboard-3-line"></i></span>
+          <span>Panel Principal</span>
+        </li>
+        <li class="nav-item" data-view="equipos">
+          <span class="nav-icon"><i class="ri-cpu-line"></i></span>
+          <span>Gestión de Equipos</span>
+        </li>
+        <li class="nav-item" data-view="solicitudes">
+          <span class="nav-icon"><i class="ri-alarm-warning-line"></i></span>
+          <span>Solicitudes</span>
+        </li>
+        <li class="nav-item" data-view="ordenes">
+          <span class="nav-icon"><i class="ri-tools-line"></i></span>
+          <span>Órdenes de Trabajo</span>
+        </li>
+        <li class="nav-item" data-view="preventivo">
+          <span class="nav-icon"><i class="ri-calendar-check-line"></i></span>
+          <span>Mantenimiento Preventivo</span>
+        </li>
+        <li class="nav-item" data-view="repuestos">
+          <span class="nav-icon"><i class="ri-box-3-line"></i></span>
+          <span>Repuestos / Inventario</span>
+        </li>
+        <li class="nav-item" data-view="reportes">
+          <span class="nav-icon"><i class="ri-file-chart-line"></i></span>
+          <span>Reportes & Exportación</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <span>GMAO v1.0.0 &bull; Industrial Core</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header Bar -->
+      <header class="top-bar">
+        <div class="page-title-group">
+          <h1 id="page-title">Panel Principal</h1>
+          <p id="page-subtitle">Resumen ejecutivo e indicadores clave de mantenimiento</p>
+        </div>
+
+        <div class="top-bar-actions">
+          <div class="system-badge">
+            <span class="status-dot"></span>
+            <span>Sistema Operativo</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Views Wrapper -->
+      <div class="content-wrapper">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Equipos</span>
+                <div class="kpi-icon-box" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa;"><i class="ri-cpu-line"></i></div>
+              </div>
+              <div class="kpi-value" id="kpi-total-equipos">0</div>
+              <div class="kpi-footer">Activos en el catálogo de planta</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Estado de Equipos</span>
+                <div class="kpi-icon-box" style="background: rgba(16, 185, 129, 0.15); color: #34d399;"><i class="ri-pulse-line"></i></div>
+              </div>
+              <div class="kpi-value" style="font-size: 1.1rem; display: flex; gap: 8px; align-items: center; height: 42px;">
+                <span class="badge badge-success" id="kpi-operativos">0 Op</span>
+                <span class="badge badge-warning" id="kpi-detenidos">0 Det</span>
+                <span class="badge badge-danger" id="kpi-mantenimiento">0 Mant</span>
+              </div>
+              <div class="kpi-footer">Distribución en tiempo real</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Solicitudes Pendientes</span>
+                <div class="kpi-icon-box" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24;"><i class="ri-alarm-warning-line"></i></div>
+              </div>
+              <div class="kpi-value" id="kpi-solicitudes-pendientes">0</div>
+              <div class="kpi-footer">Requieren atención o asignación</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Órdenes Activas</span>
+                <div class="kpi-icon-box" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;"><i class="ri-file-text-line"></i></div>
+              </div>
+              <div class="kpi-value" style="font-size: 1.1rem; display: flex; gap: 8px; align-items: center; height: 42px;">
+                <span class="badge badge-warning" id="kpi-ordenes-pendientes">0 Pend</span>
+                <span class="badge badge-info" id="kpi-ordenes-proceso">0 Proc</span>
+                <span class="badge badge-success" id="kpi-ordenes-finalizadas">0 Fin</span>
+              </div>
+              <div class="kpi-footer">Progreso global de OT</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Tareas Preventivas</span>
+                <div class="kpi-icon-box" style="background: rgba(6, 182, 212, 0.15); color: #22d3ee;"><i class="ri-calendar-check-line"></i></div>
+              </div>
+              <div class="kpi-value" id="kpi-preventivos">0</div>
+              <div class="kpi-footer">Programaciones registradas</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Repuestos en Stock</span>
+                <div class="kpi-icon-box" style="background: rgba(236, 72, 153, 0.15); color: #f472b6;"><i class="ri-box-3-line"></i></div>
+              </div>
+              <div class="kpi-value" id="kpi-repuestos">0</div>
+              <div class="kpi-footer">Ítems de inventario activos</div>
+            </div>
+          </div>
+
+          <!-- Quick Access Cards & Overview Tables -->
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2>Solicitudes Recientes</h2>
+                  <p>Últimos reportes de averías recibidos</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="app.navigateTo('solicitudes')">Ver todas</button>
+              </div>
+              <div class="table-responsive">
+                <table class="custom-table" id="dashboard-solicitudes-table">
+                  <thead>
+                    <tr>
+                      <th>Equipo</th>
+                      <th>Fecha</th>
+                      <th>Prioridad</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody><!-- JS Dynamic --></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2>Accesos Rápidos</h2>
+                  <p>Creación directa de registros</p>
+                </div>
+              </div>
+              <div style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn btn-primary" onclick="equiposModule.openCreateModal()" style="justify-content: flex-start;">
+                  <i class="ri-add-line"></i> Nuevo Equipo
+                </button>
+                <button class="btn btn-primary" onclick="solicitudesModule.openCreateModal()" style="justify-content: flex-start; background: linear-gradient(135deg, #f59e0b, #d97706);">
+                  <i class="ri-alarm-warning-line"></i> Reportar Avería / Solicitud
+                </button>
+                <button class="btn btn-primary" onclick="ordenesModule.openCreateModal()" style="justify-content: flex-start; background: linear-gradient(135deg, #10b981, #059669);">
+                  <i class="ri-tools-line"></i> Crear Orden de Trabajo
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. EQUIPOS VIEW -->
+        <section id="view-equipos" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2>Catálogo de Equipos y Maquinaria</h2>
+                <p>Gestión de activos industriales por área y ubicación</p>
+              </div>
+              <div class="panel-controls">
+                <div class="search-input-box">
+                  <i class="ri-search-line search-icon"></i>
+                  <input type="text" id="equipos-search" placeholder="Buscar por código, nombre, área..." oninput="equiposModule.filterTable()">
+                </div>
+                <button class="btn btn-primary" onclick="equiposModule.openCreateModal()">
+                  <i class="ri-add-line"></i> Registrar Equipo
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table" id="equipos-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nombre de Equipo</th>
+                    <th>Tipo</th>
+                    <th>Ubicación / Área</th>
+                    <th>Marca / Modelo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="equipos-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SOLICITUDES VIEW -->
+        <section id="view-solicitudes" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2>Solicitudes de Mantenimiento</h2>
+                <p>Reportes de averías o problemas detectados en planta</p>
+              </div>
+              <div class="panel-controls">
+                <div class="search-input-box">
+                  <i class="ri-search-line search-icon"></i>
+                  <input type="text" id="solicitudes-search" placeholder="Buscar por equipo, problema..." oninput="solicitudesModule.filterTable()">
+                </div>
+                <button class="btn btn-primary" onclick="solicitudesModule.openCreateModal()">
+                  <i class="ri-add-line"></i> Nueva Solicitud
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table" id="solicitudes-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Equipo Afectado</th>
+                    <th>Fecha</th>
+                    <th>Descripción del Problema</th>
+                    <th>Prioridad</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="solicitudes-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ORDENES DE TRABAJO VIEW -->
+        <section id="view-ordenes" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2>Órdenes de Trabajo (OT)</h2>
+                <p>Programación y ejecución de mantenimientos preventivos y correctivos</p>
+              </div>
+              <div class="panel-controls">
+                <div class="search-input-box">
+                  <i class="ri-search-line search-icon"></i>
+                  <input type="text" id="ordenes-search" placeholder="Buscar por técnico, equipo..." oninput="ordenesModule.filterTable()">
+                </div>
+                <button class="btn btn-primary" onclick="ordenesModule.openCreateModal()">
+                  <i class="ri-add-line"></i> Crear Orden de Trabajo
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table" id="ordenes-table">
+                <thead>
+                  <tr>
+                    <th>N° Orden</th>
+                    <th>Equipo</th>
+                    <th>Tipo</th>
+                    <th>Técnico Responsable</th>
+                    <th>F. Programada</th>
+                    <th>Estado</th>
+                    <th>Costo ($)</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="ordenes-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. MANTENIMIENTO PREVENTIVO VIEW -->
+        <section id="view-preventivo" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2>Mantenimiento Preventivo</h2>
+                <p>Planificación de tareas periódicas e inspecciones rutinarias</p>
+              </div>
+              <div class="panel-controls">
+                <div class="search-input-box">
+                  <i class="ri-search-line search-icon"></i>
+                  <input type="text" id="preventivo-search" placeholder="Buscar por tarea, equipo..." oninput="preventivoModule.filterTable()">
+                </div>
+                <button class="btn btn-primary" onclick="preventivoModule.openCreateModal()">
+                  <i class="ri-add-line"></i> Registrar Tarea Preventiva
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table" id="preventivo-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Equipo</th>
+                    <th>Descripción de la Tarea</th>
+                    <th>Frecuencia</th>
+                    <th>Último Mantenimiento</th>
+                    <th>Próximo Mantenimiento</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="preventivo-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. REPUESTOS VIEW -->
+        <section id="view-repuestos" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2>Inventario de Repuestos</h2>
+                <p>Control de stock y precios de insumos de mantenimiento</p>
+              </div>
+              <div class="panel-controls">
+                <div class="search-input-box">
+                  <i class="ri-search-line search-icon"></i>
+                  <input type="text" id="repuestos-search" placeholder="Buscar por código, repuesto..." oninput="repuestosModule.filterTable()">
+                </div>
+                <button class="btn btn-primary" onclick="repuestosModule.openCreateModal()">
+                  <i class="ri-add-line"></i> Registrar Repuesto
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table" id="repuestos-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nombre de Repuesto</th>
+                    <th>Cantidad Disponible</th>
+                    <th>Precio Unitario ($)</th>
+                    <th>Valor en Stock ($)</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="repuestos-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. REPORTES VIEW -->
+        <section id="view-reportes" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2>Módulo de Reportes y Exportación</h2>
+                <p>Consultas consolidadas, filtros multicriterio e impresiones</p>
+              </div>
+              <div class="panel-controls">
+                <button class="btn btn-secondary" onclick="reportesModule.exportCSV()">
+                  <i class="ri-file-download-line"></i> Exportar a CSV
+                </button>
+                <button class="btn btn-secondary" onclick="window.print()">
+                  <i class="ri-printer-line"></i> Imprimir Reporte
+                </button>
+              </div>
+            </div>
+
+            <!-- Report Filter Bar -->
+            <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color); background: rgba(0,0,0,0.15);">
+              <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                <div class="form-group">
+                  <label>Tipo de Reporte</label>
+                  <select id="report-type-select" class="form-control" onchange="reportesModule.onReportTypeChange()">
+                    <option value="ordenes">Órdenes de Trabajo</option>
+                    <option value="equipos">Catálogo de Equipos</option>
+                    <option value="solicitudes">Solicitudes de Mantenimiento</option>
+                    <option value="preventivo">Tareas Preventivas</option>
+                    <option value="repuestos">Inventario de Repuestos</option>
+                  </select>
+                </div>
+
+                <div class="form-group filter-ordenes-only">
+                  <label>Filtrar por Equipo</label>
+                  <select id="report-equipo-filter" class="form-control" onchange="reportesModule.generateReport()">
+                    <option value="">Todos los equipos</option>
+                  </select>
+                </div>
+
+                <div class="form-group filter-ordenes-only">
+                  <label>Tipo de Mantenimiento</label>
+                  <select id="report-tipo-filter" class="form-control" onchange="reportesModule.generateReport()">
+                    <option value="">Todos</option>
+                    <option value="preventivo">Preventivo</option>
+                    <option value="correctivo">Correctivo</option>
+                  </select>
+                </div>
+
+                <div class="form-group filter-ordenes-only">
+                  <label>Estado</label>
+                  <select id="report-estado-filter" class="form-control" onchange="reportesModule.generateReport()">
+                    <option value="">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en proceso">En proceso</option>
+                    <option value="finalizada">Finalizada</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table" id="reportes-table">
+                <thead id="reportes-table-head">
+                  <!-- Dynamic Headers -->
+                </thead>
+                <tbody id="reportes-table-body">
+                  <!-- Dynamic Body -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Reusable Generic Form Modal -->
+  <div class="modal-overlay" id="generic-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Formulario de Registro</h3>
+        <button class="modal-close" onclick="app.closeModal()">&times;</button>
+      </div>
+      <form id="generic-form" onsubmit="app.handleFormSubmit(event)">
+        <div class="modal-body" id="modal-body">
+          <!-- Dynamic form fields injected by modules -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit-btn">Guardar Registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/dashboard.js"></script>
+  <script src="js/equipos.js"></script>
+  <script src="js/solicitudes.js"></script>
+  <script src="js/ordenes.js"></script>
+  <script src="js/preventivo.js"></script>
+  <script src="js/repuestos.js"></script>
+  <script src="js/reportes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
